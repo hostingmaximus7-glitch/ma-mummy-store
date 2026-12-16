@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Mamummy's Store</title>
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        :root {
+            --red: #b91c1c;
+            --light-red: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url("IMG20261211083058.jpg") center/cover fixed no-repeat;
+            color: #333;
+        }
+
+        header { padding: 24px 20px; border-bottom: 6px solid var(--red); }
+        h1 { margin: 0; color: var(--light-red); }
+        main { width: min(600px, calc(100% - 32px)); margin: 28px auto; }
+        .back-link { display: inline-block; margin-bottom: 22px; color: var(--red); font-weight: 700; text-decoration: none; }
+        .feedback-card, .review-card { padding: 20px; border: 2px solid var(--red); border-radius: 10px; background: rgba(255,255,255,.96); text-align: left; }
+        .feedback-card h2, .reviews h2 { margin: 0 0 16px; color: var(--red); }
+        .field { display: grid; gap: 7px; margin-bottom: 14px; font-weight: 700; }
+        .field input, .field select, .field textarea { width: 100%; padding: 11px; border: 2px solid #e5a0a0; border-radius: 6px; font: inherit; }
+        .field textarea { min-height: 110px; resize: vertical; }
+        .submit-button { width: 100%; min-height: 48px; border: 0; border-radius: 7px; background: var(--red); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .submit-button:hover, .submit-button:focus-visible { background: var(--light-red); }
+        .reviews { margin-top: 28px; text-align: left; }
+        .review-list { display: grid; gap: 12px; }
+        .review-card { overflow-wrap: anywhere; }
+        .review-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--red); font-weight: 700; }
+        .review-stars { color: #b45309; }
+        .review-card p { margin: 0; white-space: pre-wrap; }
+        .empty-reviews { padding: 16px; border-radius: 8px; background: rgba(255,255,255,.92); color: #555; }
+        .delete-review-button { margin-top: 14px; padding: 8px 12px; border: 0; border-radius: 6px; background: #555; color: #fff; font-weight: 700; cursor: pointer; }
+        .delete-review-button:hover, .delete-review-button:focus-visible { background: #b91c1c; }
+        .admin-feedback-link { display: none; margin: 0 0 20px 12px; color: var(--red); font-weight: 700; text-decoration: none; }
+        .admin-feedback-link.visible { display: inline-block; }
+    </style>
+</head>
+<body>
+    <header><h1>Customer Feedback</h1></header>
+    <main>
+        <a class="back-link" href="index.html">&larr; Back to Home</a>
+
+        <form class="feedback-card" id="feedback-form">
+            <h2>Leave a Review</h2>
+            <label class="field">
+                Your name (optional)
+                <input name="name" type="text" maxlength="60" placeholder="Name">
+            </label>
+            <label class="field">
+                Rating
+                <select name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Could be better</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+            </label>
+            <label class="field">
+                Your review
+                <textarea name="message" maxlength="1000" required placeholder="Tell us about your experience"></textarea>
+            </label>
+            <button class="submit-button" type="submit">Submit Review</button>
+        </form>
+
+        <section class="reviews" aria-live="polite">
+            <h2>Customer Reviews</h2>
+            <div class="review-list" id="review-list"></div>
+        </section>
+
+        <a class="admin-feedback-link" id="admin-feedback-link" href="admin.html">&larr; Admin moderation</a>
+    </main>
+
+    <script src="feedback.js"></script>
+</body>
+</html>

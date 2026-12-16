@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Water - Mamummy's Store</title>
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)), url("IMG20261211083058.jpg") center/cover fixed no-repeat;
+        }
+        header { padding: 24px 20px; border-bottom: 6px solid #b91c1c; }
+        h1 { margin: 0; color: #ef4444; }
+        main { width: min(520px, calc(100% - 40px)); margin: 30px auto; }
+        .back { color: #b91c1c; font-weight: 700; text-decoration: none; }
+        .product-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+        .product { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 3px solid #b91c1c; border-radius: 8px; color: #b91c1c; font-size: 1.1rem; font-weight: 700; text-align: left; }
+        .product input { width: 70px; padding: 8px; border: 2px solid #b91c1c; border-radius: 6px; }
+
+        .add-to-cart {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            min-height: 52px;
+            padding: 12px 20px;
+            border: 3px solid #b91c1c;
+            border-radius: 8px;
+            background: #b91c1c;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-to-cart:hover,
+        .add-to-cart:focus-visible {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <header><h1>Table Water</h1></header>
+    <main>
+        <a class="back" href="waters.html">&larr; Back to Water Categories</a>
+        <div class="product-list">
+            <label class="product">Aqua Fina<input class="quantity" data-name="Aqua Fina" type="number" min="0" value="0" aria-label="Quantity for Aqua Fina"></label>
+            <label class="product">Dispenser Lumen<input class="quantity" data-name="Dispenser Lumen" type="number" min="0" value="0" aria-label="Quantity for Dispenser Lumen"></label>
+            <label class="product">Dispenser Rock-Tama<input class="quantity" data-name="Dispenser Rock-Tama" type="number" min="0" value="0" aria-label="Quantity for Dispenser Rock-Tama"></label>
+            <label class="product">Cway<input class="quantity" data-name="Cway" type="number" min="0" value="0" aria-label="Quantity for Cway"></label>
+            <label class="product">Nestle Blue (Medium)<input class="quantity" data-name="Nestle Blue (Medium)" type="number" min="0" value="0" aria-label="Quantity for Nestle Blue medium"></label>
+            <label class="product">Nestle Green (Medium)<input class="quantity" data-name="Nestle Green (Medium)" type="number" min="0" value="0" aria-label="Quantity for Nestle Green medium"></label>
+            <label class="product">Nestle Small<input class="quantity" data-name="Nestle Small" type="number" min="0" value="0" aria-label="Quantity for Nestle Small"></label>
+            <label class="product">CBL Royal<input class="quantity" data-name="CBL Royal" type="number" min="0" value="0" aria-label="Quantity for CBL Royal"></label>
+            <label class="product">Reon<input class="quantity" data-name="Reon" type="number" min="0" value="0" aria-label="Quantity for Reon"></label>
+            <label class="product">Eva Big<input class="quantity" data-name="Eva Big" type="number" min="0" value="0" aria-label="Quantity for Eva Big"></label>
+            <label class="product">Aqua Rina<input class="quantity" data-name="Aqua Rina" type="number" min="0" value="0" aria-label="Quantity for Aqua Rina"></label>
+        </div>
+    </main>
+
+    <button class="add-to-cart" type="button" onclick="addToCart()">Add to Cart</button>
+
+    <script src="cart.js"></script>
+    <script>
+        function addToCart() {
+            const cart = JSON.parse(localStorage.getItem("mamummyCart") || "[]");
+
+            document.querySelectorAll(".quantity").forEach((input) => {
+                const quantity = Number.parseInt(input.value, 10) || 0;
+
+                if (quantity > 0) {
+                    cart.push({
+                        name: input.dataset.name,
+                        quantity: quantity
+                    });
+                }
+            });
+
+            localStorage.setItem("mamummyCart", JSON.stringify(cart));
+            window.location.href = "waters.html";
+        }
+    </script>
+</body>
+</html>

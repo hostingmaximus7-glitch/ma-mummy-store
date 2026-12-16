@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Mamummy's Store</title>
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)), url("IMG20261211083058.jpg") center/cover fixed no-repeat;
+        }
+        header { padding: 24px 20px; border-bottom: 6px solid #b91c1c; }
+        h1 { margin: 0; color: #ef4444; }
+        main { width: min(520px, calc(100% - 40px)); margin: 30px auto; }
+        a { color: #b91c1c; font-weight: 700; text-decoration: none; }
+        .back-link { color: #b91c1c; font-weight: 700; text-decoration: none; }
+        .product-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+        .product { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 3px solid #b91c1c; border-radius: 8px; background: rgba(255,255,255,.95); color: #b91c1c; font-size: 1.05rem; font-weight: 700; text-align: left; }
+        .product input { width: 70px; padding: 8px; border: 2px solid #b91c1c; border-radius: 6px; }
+        .add-to-cart { position: fixed; right: 20px; bottom: 20px; z-index: 900; min-height: 52px; padding: 12px 20px; border: 3px solid #b91c1c; border-radius: 8px; background: #b91c1c; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header><h1>Snacks</h1></header>
+    <main>
+        <a class="back-link" href="order.html">&larr; Back to Categories</a>
+        <div class="product-list">
+            <label class="product">Beloxxi<input class="quantity" data-name="Beloxxi" type="number" min="0" value="0"></label>
+            <label class="product">Soda Crackers (Big)<input class="quantity" data-name="Soda Crackers (Big)" type="number" min="0" value="0"></label>
+            <label class="product">Soda Crackers (Small)<input class="quantity" data-name="Soda Crackers (Small)" type="number" min="0" value="0"></label>
+            <label class="product">Munch Kins<input class="quantity" data-name="Munch Kins" type="number" min="0" value="0"></label>
+            <label class="product">Milk Power (Big)<input class="quantity" data-name="Milk Power (Big)" type="number" min="0" value="0"></label>
+            <label class="product">Milk Power (Small)<input class="quantity" data-name="Milk Power (Small)" type="number" min="0" value="0"></label>
+            <label class="product">Extreme Grab and Go<input class="quantity" data-name="Extreme Grab and Go" type="number" min="0" value="0"></label>
+            <label class="product">Festo<input class="quantity" data-name="Festo" type="number" min="0" value="0"></label>
+            <label class="product">Top (Small)<input class="quantity" data-name="Top (Small)" type="number" min="0" value="0"></label>
+            <label class="product">Top (Big)<input class="quantity" data-name="Top (Big)" type="number" min="0" value="0"></label>
+            <label class="product">Coaster (48)<input class="quantity" data-name="Coaster (48)" type="number" min="0" value="0"></label>
+            <label class="product">Coaster (72)<input class="quantity" data-name="Coaster (72)" type="number" min="0" value="0"></label>
+            <label class="product">Coaster (96)<input class="quantity" data-name="Coaster (96)" type="number" min="0" value="0"></label>
+            <label class="product">Kemps<input class="quantity" data-name="Kemps" type="number" min="0" value="0"></label>
+            <label class="product">Yale Cabin<input class="quantity" data-name="Yale Cabin" type="number" min="0" value="0"></label>
+        </div>
+    </main>
+
+    <button class="add-to-cart" type="button" onclick="addToCart()">Add to Cart</button>
+    <script>
+        function addToCart() {
+            const cart = JSON.parse(localStorage.getItem("mamummyCart") || "[]");
+
+            document.querySelectorAll(".quantity").forEach((input) => {
+                const quantity = Number.parseInt(input.value, 10) || 0;
+                if (quantity > 0) {
+                    cart.push({ name: input.dataset.name, quantity, category: "snacks" });
+                }
+            });
+
+            localStorage.setItem("mamummyCart", JSON.stringify(cart));
+            window.location.href = "order.html";
+        }
+    </script>
+</body>
+</html>

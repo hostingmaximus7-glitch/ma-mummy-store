@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Review Moderation - Mamummy's Store</title>
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url("IMG20261211083058.jpg") center/cover fixed no-repeat;
+            color: #333;
+        }
+        header { padding: 24px 20px; border-bottom: 6px solid #b91c1c; text-align: center; }
+        h1 { margin: 0; color: #ef4444; }
+        main { width: min(760px, calc(100% - 32px)); margin: 26px auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #b91c1c; font-weight: 700; text-decoration: none; }
+        .notice, .login-card, .pending-card { padding: 18px; border: 2px solid #b91c1c; border-radius: 10px; background: rgba(255,255,255,.96); }
+        .notice { margin-bottom: 18px; border-color: #b45309; color: #713f12; }
+        .login-card { display: grid; gap: 12px; max-width: 440px; margin: 0 auto; }
+        .login-card h2 { margin: 0; color: #b91c1c; }
+        .login-card input { width: 100%; padding: 11px; border: 2px solid #e5a0a0; border-radius: 6px; font: inherit; }
+        button { min-height: 42px; padding: 9px 14px; border: 0; border-radius: 7px; background: #b91c1c; color: #fff; font-weight: 700; cursor: pointer; }
+        button:hover, button:focus-visible { background: #ef4444; }
+        .message { min-height: 1.4em; color: #b91c1c; font-weight: 700; }
+        .pending-section { display: none; }
+        .pending-section.visible { display: block; }
+        .pending-list { display: grid; gap: 12px; }
+        .pending-card h3 { margin: 0 0 8px; color: #b91c1c; }
+        .pending-card p { margin: 8px 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .review-actions { display: flex; gap: 10px; }
+        .reject-button { background: #555; }
+        .empty { padding: 18px; border-radius: 8px; background: rgba(255,255,255,.94); }
+        [hidden] { display: none !important; }
+        .admin-nav-link { display: none; margin: 0 0 20px 12px; color: #b91c1c; font-weight: 700; text-decoration: none; }
+        .admin-nav-link.visible { display: inline-block; }
+    </style>
+</head>
+<body>
+    <header><h1>Review Admin</h1></header>
+    <main>
+        <a class="back-link" href="index.html">&larr; Back to Home</a>
+        <aside class="notice">
+            Demo-only protection: this site uses browser storage, so passwords and review decisions are not secure against someone who can inspect or edit the site. Do not use this as real production admin security; real security needs a server.
+        </aside>
+
+        <form class="login-card" id="admin-login">
+            <h2>Admin Sign In</h2>
+            <label for="admin-password-one">Password 1</label>
+            <input id="admin-password-one" name="passwordOne" type="password" autocomplete="off" required>
+            <label for="admin-password-two">Password 2</label>
+            <input id="admin-password-two" name="passwordTwo" type="password" autocomplete="off" required>
+            <button type="submit">Sign In</button>
+            <div class="message" id="login-message" role="status"></div>
+        </form>
+
+        <section class="pending-section" id="pending-section" aria-live="polite">
+            <h2>Reviews Waiting for Approval</h2>
+            <div class="pending-list" id="pending-list"></div>
+        </section>
+
+        <a class="admin-nav-link" id="admin-feedback-navigation" href="feedback.html">View feedback page</a>
+    </main>
+    <script src="admin.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>
